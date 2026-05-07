@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diabetes Prediction App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Diabetes Prediction App</h1>
+    <p>Enter patient details below to predict diabetes status.</p>
+
+    <form method="POST">
+        <input type="number" step="any" name="Pregnancies" placeholder="Pregnancies" required>
+        <input type="number" step="any" name="Glucose" placeholder="Glucose" required>
+        <input type="number" step="any" name="BloodPressure" placeholder="Blood Pressure" required>
+        <input type="number" step="any" name="SkinThickness" placeholder="Skin Thickness" required>
+        <input type="number" step="any" name="Insulin" placeholder="Insulin" required>
+        <input type="number" step="any" name="BMI" placeholder="BMI" required>
+        <input type="number" step="any" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+        <input type="number" step="any" name="Age" placeholder="Age" required>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result">
+            Prediction Result: <strong>{{ prediction_text }}</strong>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
